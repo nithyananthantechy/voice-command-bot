@@ -2,7 +2,7 @@ import os
 import sys
 import platform
 from datetime import datetime
-from .voice_recognizer import VoiceRecognizer, SPEECH_RECOGNITION_AVAILABLE
+from .voice_recognizer import VoiceRecognizer, VOSK_AVAILABLE
 from .command_handler import CommandHandler
 from .app_controller import AppController
 
@@ -20,7 +20,7 @@ class VoiceCommanderBot:
         self.running = True
         self.username = self.app_controller.username
         
-        if SPEECH_RECOGNITION_AVAILABLE:
+        if VOSK_AVAILABLE:
             try:
                 self.voice_recognizer = VoiceRecognizer()
             except Exception:
@@ -67,9 +67,9 @@ class VoiceCommanderBot:
         print(f"\n[{status}] ", end="")
     
     def enable_voice(self) -> bool:
-        if not SPEECH_RECOGNITION_AVAILABLE or not self.voice_recognizer:
+        if not VOSK_AVAILABLE or not self.voice_recognizer:
             print("\n✗ Voice recognition not available.")
-            print("  Install: pip install speechrecognition pyaudio")
+            print("  Install: pip install vosk pyaudio")
             print("  Falling back to text-only mode.")
             return False
         try:
@@ -173,7 +173,7 @@ class VoiceCommanderBot:
     def run(self):
         self.show_welcome()
         
-        voice_available = SPEECH_RECOGNITION_AVAILABLE and self.voice_recognizer is not None
+        voice_available = VOSK_AVAILABLE and self.voice_recognizer is not None
         
         print("─── MODE SELECTION ───────────────────")
         print("  [1] Text Mode (type commands)")
